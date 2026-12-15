@@ -8,7 +8,6 @@ import io.github.eggy03.papertrail.bot.utils.BooleanUtils;
 import io.github.eggy03.papertrail.bot.utils.DurationUtils;
 import io.github.eggy03.papertrail.bot.utils.auditlog.ChannelUtils;
 import io.github.eggy03.papertrail.bot.utils.auditlog.ThreadUtils;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import lombok.NonNull;
@@ -90,7 +89,7 @@ public final class ThreadActionTypeHandler extends AbstractGuildAuditLogEntryCre
                 case "archived" ->
                         eb.addField(MarkdownUtil.underline("Archived"), "╰┈➤" + BooleanUtils.formatToYesOrNo(newValue), false);
 
-                case "flags", "applied_tags" -> {
+                case "flags", "applied_tags", "parent_id" -> {
                     // skip
                 }
                 case "invitable" ->
