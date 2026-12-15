@@ -7,7 +7,6 @@ import io.github.eggy03.papertrail.bot.service.EmbedCheckingService;
 import io.github.eggy03.papertrail.bot.utils.BooleanUtils;
 import io.github.eggy03.papertrail.bot.utils.DurationUtils;
 import io.github.eggy03.papertrail.bot.utils.auditlog.ChannelUtils;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import lombok.NonNull;
@@ -95,6 +94,10 @@ public final class ChannelActionTypeHandler extends AbstractGuildAuditLogEntryCr
                 case "permission_overwrites", "flags", "template", "available_tags" -> {
                     // the first two are for all types of channels and may stay empty during creation events
                     // the second two are forum only cases which stay empty during creation
+                }
+
+                case "parent_id" -> {
+                    // ignore for now
                 }
 
                 case "topic" -> eb.addField(MarkdownUtil.underline("Channel Topic"), "╰┈➤" + newValue, false);
