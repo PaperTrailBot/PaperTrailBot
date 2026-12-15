@@ -145,6 +145,9 @@ public abstract class AbstractGuildAuditLogEntryCreateEventActionTypeHandler {
     public void onChannelOverrideDelete(@NonNull GuildAuditLogEntryCreateEvent event) {
     }
 
+    public void onChannelPositionUpdate(@NonNull GuildAuditLogEntryCreateEvent event) {
+    }
+
     public void onRoleCreate(@NonNull GuildAuditLogEntryCreateEvent event) {
     }
 
@@ -152,6 +155,9 @@ public abstract class AbstractGuildAuditLogEntryCreateEventActionTypeHandler {
     }
 
     public void onRoleDelete(@NonNull GuildAuditLogEntryCreateEvent event) {
+    }
+
+    public void onRolePositionUpdate(@NonNull GuildAuditLogEntryCreateEvent event) {
     }
 
     public void onEmojiCreate(@NonNull GuildAuditLogEntryCreateEvent event) {
@@ -349,10 +355,12 @@ public abstract class AbstractGuildAuditLogEntryCreateEventActionTypeHandler {
             case CHANNEL_OVERRIDE_CREATE -> onChannelOverrideCreate(event);
             case CHANNEL_OVERRIDE_UPDATE -> onChannelOverrideUpdate(event);
             case CHANNEL_OVERRIDE_DELETE -> onChannelOverrideDelete(event);
+            case CHANNEL_POSITION_UPDATE -> onChannelPositionUpdate(event);
 
             case ROLE_CREATE -> onRoleCreate(event);
             case ROLE_UPDATE -> onRoleUpdate(event);
             case ROLE_DELETE -> onRoleDelete(event);
+            case ROLE_POSITION_UPDATE -> onRolePositionUpdate(event);
 
             case EMOJI_CREATE -> onEmojiCreate(event);
             case EMOJI_UPDATE -> onEmojiUpdate(event);
