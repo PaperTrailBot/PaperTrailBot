@@ -1,9 +1,9 @@
 package io.github.eggy03.papertrail.bot;
 
 import io.github.eggy03.papertrail.bot.environment.PaperTrailEnvironment;
-import io.quarkus.runtime.Startup;
 import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.Eager;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
@@ -20,7 +20,7 @@ import net.dv8tion.jda.api.utils.cache.CacheFlag;
 
 @Slf4j
 @ApplicationScoped
-@Startup
+@Eager
 public final class BootstrapService {
 
     private final @NonNull PaperTrailEnvironment paperTrailEnvironment;
