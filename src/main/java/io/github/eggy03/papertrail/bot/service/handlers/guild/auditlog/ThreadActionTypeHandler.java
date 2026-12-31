@@ -175,6 +175,11 @@ public final class ThreadActionTypeHandler extends AbstractGuildAuditLogEntryCre
                     eb.addField(MarkdownUtil.underline("New Thread Name"), "╰┈➤" + newValue, true);
                     eb.addBlankField(true);
                 }
+
+                case "parent_id" -> {
+                    // ignore for now
+                }
+
                 default -> {
                     eb.addField("Unimplemented Change Key", changeKey, false);
                     log.info("Unimplemented Change Key on Thread Update: {}\nOLD_VALUE: {}\nNEW_VALUE: {}", changeKey, oldValue, newValue);
@@ -224,7 +229,7 @@ public final class ThreadActionTypeHandler extends AbstractGuildAuditLogEntryCre
                 case "archived" ->
                         eb.addField(MarkdownUtil.underline("Archived"), "╰┈➤" + BooleanUtils.formatToYesOrNo(oldValue), false);
 
-                case "flags", "applied_tags" -> {
+                case "flags", "applied_tags", "parent_id" -> {
                     // skip
                 }
 
