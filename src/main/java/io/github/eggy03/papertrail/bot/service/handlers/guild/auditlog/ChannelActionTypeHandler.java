@@ -216,6 +216,10 @@ public final class ChannelActionTypeHandler extends AbstractGuildAuditLogEntryCr
                 case "flags" ->
                         eb.addField(MarkdownUtil.underline("Flags"), "╰┈➤The channel's flags were updated", false);
 
+                case "parent_id" -> {
+                    // ignore for now
+                }
+
                 default -> {
                     eb.addField("Unimplemented Change Key", changeKey, false);
                     log.info("Unimplemented Change Key for Channel Update: {}\nOLD_VALUE: {}\nNEW_VALUE: {}", changeKey, oldValue, newValue);
